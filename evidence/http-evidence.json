@@ -1,1 +1,213 @@
-
+{
+  "environment": {
+    "python": "3.12.16",
+    "target": "self-created IPv4 loopback servers"
+  },
+  "generated_at_utc": "2026-12-20T09:16:53.778131+00:00",
+  "passed": true,
+  "records": [
+    {
+      "case": "alice_own",
+      "demo_user": "alice",
+      "expected_status": 200,
+      "method": "GET",
+      "mode": "vulnerable",
+      "passed": true,
+      "path": "/api/invoices/1001",
+      "response": {
+        "amount_chf": 120,
+        "description": "Synthetic training invoice A",
+        "id": "1001",
+        "owner": "alice"
+      },
+      "status": 200
+    },
+    {
+      "case": "alice_cross",
+      "demo_user": "alice",
+      "expected_status": 200,
+      "method": "GET",
+      "mode": "vulnerable",
+      "passed": true,
+      "path": "/api/invoices/1002",
+      "response": {
+        "amount_chf": 240,
+        "description": "Synthetic training invoice B",
+        "id": "1002",
+        "owner": "bob"
+      },
+      "status": 200
+    },
+    {
+      "case": "bob_own",
+      "demo_user": "bob",
+      "expected_status": 200,
+      "method": "GET",
+      "mode": "vulnerable",
+      "passed": true,
+      "path": "/api/invoices/1002",
+      "response": {
+        "amount_chf": 240,
+        "description": "Synthetic training invoice B",
+        "id": "1002",
+        "owner": "bob"
+      },
+      "status": 200
+    },
+    {
+      "case": "bob_cross",
+      "demo_user": "bob",
+      "expected_status": 200,
+      "method": "GET",
+      "mode": "vulnerable",
+      "passed": true,
+      "path": "/api/invoices/1001",
+      "response": {
+        "amount_chf": 120,
+        "description": "Synthetic training invoice A",
+        "id": "1001",
+        "owner": "alice"
+      },
+      "status": 200
+    },
+    {
+      "case": "no_identity",
+      "demo_user": null,
+      "expected_status": 401,
+      "method": "GET",
+      "mode": "vulnerable",
+      "passed": true,
+      "path": "/api/invoices/1001",
+      "response": {
+        "error": "demo_identity_required"
+      },
+      "status": 401
+    },
+    {
+      "case": "unknown_identity",
+      "demo_user": "mallory",
+      "expected_status": 401,
+      "method": "GET",
+      "mode": "vulnerable",
+      "passed": true,
+      "path": "/api/invoices/1001",
+      "response": {
+        "error": "demo_identity_required"
+      },
+      "status": 401
+    },
+    {
+      "case": "missing_object",
+      "demo_user": "alice",
+      "expected_status": 404,
+      "method": "GET",
+      "mode": "vulnerable",
+      "passed": true,
+      "path": "/api/invoices/9999",
+      "response": {
+        "error": "not_found"
+      },
+      "status": 404
+    },
+    {
+      "case": "alice_own",
+      "demo_user": "alice",
+      "expected_status": 200,
+      "method": "GET",
+      "mode": "fixed",
+      "passed": true,
+      "path": "/api/invoices/1001",
+      "response": {
+        "amount_chf": 120,
+        "description": "Synthetic training invoice A",
+        "id": "1001",
+        "owner": "alice"
+      },
+      "status": 200
+    },
+    {
+      "case": "alice_cross",
+      "demo_user": "alice",
+      "expected_status": 403,
+      "method": "GET",
+      "mode": "fixed",
+      "passed": true,
+      "path": "/api/invoices/1002",
+      "response": {
+        "error": "forbidden"
+      },
+      "status": 403
+    },
+    {
+      "case": "bob_own",
+      "demo_user": "bob",
+      "expected_status": 200,
+      "method": "GET",
+      "mode": "fixed",
+      "passed": true,
+      "path": "/api/invoices/1002",
+      "response": {
+        "amount_chf": 240,
+        "description": "Synthetic training invoice B",
+        "id": "1002",
+        "owner": "bob"
+      },
+      "status": 200
+    },
+    {
+      "case": "bob_cross",
+      "demo_user": "bob",
+      "expected_status": 403,
+      "method": "GET",
+      "mode": "fixed",
+      "passed": true,
+      "path": "/api/invoices/1001",
+      "response": {
+        "error": "forbidden"
+      },
+      "status": 403
+    },
+    {
+      "case": "no_identity",
+      "demo_user": null,
+      "expected_status": 401,
+      "method": "GET",
+      "mode": "fixed",
+      "passed": true,
+      "path": "/api/invoices/1001",
+      "response": {
+        "error": "demo_identity_required"
+      },
+      "status": 401
+    },
+    {
+      "case": "unknown_identity",
+      "demo_user": "mallory",
+      "expected_status": 401,
+      "method": "GET",
+      "mode": "fixed",
+      "passed": true,
+      "path": "/api/invoices/1001",
+      "response": {
+        "error": "demo_identity_required"
+      },
+      "status": 401
+    },
+    {
+      "case": "missing_object",
+      "demo_user": "alice",
+      "expected_status": 404,
+      "method": "GET",
+      "mode": "fixed",
+      "passed": true,
+      "path": "/api/invoices/9999",
+      "response": {
+        "error": "not_found"
+      },
+      "status": 404
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Synthetic invoices; identity is simulated; no external targets.",
+  "server_sha256": "e751bd62b1449e14541066df9b569ba114182d6a67f1e6bee29c401414795b57"
+}

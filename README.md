@@ -60,7 +60,7 @@ The response status and returned object are checked together. Merely hiding an i
 python3 verify.py --output evidence/my-run.json
 ```
 
-An existing evidence file is never overwritten. The evidence includes UTC time, Python version and the SHA-256 of `server.py`. The initial run is retained in `evidence/http-evidence.json`.
+An existing evidence file is never overwritten. The evidence includes UTC time, Python version and the SHA-256 of `server.py`. The [published record](evidence/http-evidence.json) is a retest from 20 December 2026 using Python 3.12.16. All 14 cases passed. The original September capture was missing from the repository.
 
 ## Deutsche Kurzfassung
 
@@ -71,8 +71,8 @@ Das Lab belegt eine fehlende Prüfung der Objektberechtigung. Eine bekannte Demo
 - [OWASP API1:2023 - Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
 - [Python http.server documentation](https://docs.python.org/3.12/library/http.server.html)
 
-Original educational example; no platform exercises, exam questions or customer material are included. Code: MIT License.
+This educational example uses synthetic data. It contains no platform exercises, exam questions or customer material.
 
 ## Rights and permissions
 
-Copyright © 2026 Nasser Aldin Farag (0xFarag). Rights in his own protectable contributions remain reserved, subject to permissions already granted. The existing [MIT LICENSE](LICENSE) remains in force. [Owner notice](NOTICE.txt) · [Personal branding and AuthzLedger rights](https://github.com/0xFarag/0xFarag/blob/main/AUTHZLEDGER_RIGHTS.md).
+Copyright © 2026 Nasser Aldin Farag (0xFarag). All rights reserved. The [current licence](LICENSE) applies to this revision. Earlier copies distributed under the MIT licence retain their original permissions. [Owner notice](NOTICE.txt) · [Personal branding and AuthzLedger rights](https://github.com/0xFarag/0xFarag/blob/main/AUTHZLEDGER_RIGHTS.md).
